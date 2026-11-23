@@ -798,7 +798,7 @@ def shell(t, title, desc, body, path, canonical_other, extra_head="", light_top=
 <a class="btn" href="{pre}{t["prefix"]}contact.html#rdv" data-rdv>{t["cta"]}</a></div></header>
 {body}
 <footer><div class="wrap"><div><a class="logo" href="{pre}{t["prefix"]}index.html">{LOGO_MARK}{t["brand"]}</a><div style="margin-top:8px">{t["tagline"]} · {t["footer_sig"]}</div></div>
-<div class="links"><a href="mailto:{t["contact_mail"]}">{t["contact_mail"]}</a><a href="{pre}{t["prefix"]}contact.html">{t["contact"]}</a><a href="{pre}{t["prefix"]}mentions-legales.html">{t["legal"]}</a></div></div></footer>
+<div class="links"><a href="mailto:{t["contact_mail"]}">{t["contact_mail"]}</a><a href="{pre}{t["prefix"]}contact.html">{t["contact"]}</a><a href="{pre}{t["prefix"]}mentions-legales.html">{t["legal"]}</a><a href="https://facilxp.ai/" title="FacilXp — l'expertise technique en un clic">FacilXp</a></div></div></footer>
 {chat_cfg}<script src="{pre}assets/site.js?v={_ver()}"></script><script src="{pre}assets/chat.js?v={_ver()}" defer></script></body></html>'''
 
 def final_cta(t):
