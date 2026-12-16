@@ -798,7 +798,7 @@ def shell(t, title, desc, body, path, canonical_other, extra_head="", light_top=
 <a class="btn" href="{pre}{t["prefix"]}contact.html#rdv" data-rdv>{t["cta"]}</a></div></header>
 {body}
 <footer><div class="wrap"><div><a class="logo" href="{pre}{t["prefix"]}index.html">{LOGO_MARK}{t["brand"]}</a><div style="margin-top:8px">{t["tagline"]} · {t["footer_sig"]}</div></div>
-<div class="links"><a href="mailto:{t["contact_mail"]}">{t["contact_mail"]}</a><a href="{pre}{t["prefix"]}contact.html">{t["contact"]}</a><a href="{pre}{t["prefix"]}mentions-legales.html">{t["legal"]}</a></div></div></footer>
+<div class="links"><a href="mailto:{t["contact_mail"]}">{t["contact_mail"]}</a><a href="{pre}{t["prefix"]}contact.html">{t["contact"]}</a><a href="{pre}{t["prefix"]}mentions-legales.html">{t["legal"]}</a><a href="https://facilxp.ai/" title="FacilXp — l'expertise technique en un clic">FacilXp</a></div></div></footer>
 {chat_cfg}<script src="{pre}assets/site.js?v={_ver()}"></script><script src="{pre}assets/chat.js?v={_ver()}" defer></script></body></html>'''
 
 def final_cta(t):
@@ -920,7 +920,7 @@ def home(t):
     roles="".join(f'<div class="role rv"><div class="ico">{I(ic)}</div><h3>{a}</h3><p>{b}</p><div class="conv"><div class="bubble me">{q}</div><div class="bubble ai"><span class="tag" style="margin:0 0 6px"><i></i>Facilia</span><br><span class="ans" data-t="{html.escape(r)}">{r}</span><span class="dots"><i></i><i></i><i></i></span></div></div></div>' for (a,b,q,r),ic in zip(t["roles"],["star","users","wrench"]))
     results="".join(f'<div class="result rv"><div class="rhead"><span class="rico" role="img" aria-label="{a}">{I(ic)}</span><h3 class="cnt">{n}</h3></div><b class="rlab">{l}</b><p>{b}</p></div>' for (a,n,l,b),ic in zip(t["results"],["euro","clock","star"]))
     trust="".join(f'<div class="kpi"><b>{a}</b><span>{b}</span></div>' for a,b in t["trust"])
-    secs="".join(f'<a class="sector rv" href="{s["file"]}"><div class="bg" style="background-image:url({pre}img/{s["img"]})"></div><h3>{s["title"]}</h3><p>{s["card"]}</p><span>{t["more"]} {I("arrow")}</span></a>' for s in t["sectors"].values())
+    secs="".join(f'<a class="sector rv" href="{s["file"]}"><div class="bg" style="background-image:url({pre}img/{s["img"]})"></div><h3>{s["title"]}</h3><p>{s["card"]}</p><span>{t["more"]} {I("arrow")}</span></a>' for s in t["sectors"].values() if not s.get("landing_only"))
     c=t["chat"]
     demo_q = "Nous avons 120 bâtiments et 8 prestataires. Par où on commence ?" if t["lang"]=="fr" else "We have 120 buildings and 8 contractors. Where do we start?"
     body=f'''
@@ -941,7 +941,7 @@ def home(t):
 {final_cta(t)}'''
     return shell(t, t["meta_title"], t["meta_desc"], body, "index.html", "index.html")
 
-SECTOR_UI = {"collectivites":(81,[("conf",92),("maint",76),("energy",74)]),"hotellerie":(88,[("conf",95),("maint",86),("energy",82)]),"industrie":(84,[("conf",90),("maint",80),("energy",83)]),"stades":(90,[("conf",97),("maint",88),("energy",85)])}
+SECTOR_UI = {"collectivites":(81,[("conf",92),("maint",76),("energy",74)]),"hotellerie":(88,[("conf",95),("maint",86),("energy",82)]),"industrie":(84,[("conf",90),("maint",80),("energy",83)]),"stades":(90,[("conf",97),("maint",88),("energy",85)]),"batiment":(86,[("conf",93),("maint",84),("energy",80)])}
 def sector(t, key, other_file):
     s=t["sectors"][key]; u=UI[t["lang"]]; pre = "../" if t["prefix"] else ""
     sc,lines=SECTOR_UI[key]; lines=[(u[k],w) for k,w in lines]
